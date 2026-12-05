@@ -55,3 +55,16 @@
   4. *Schema Validation:* "Sinh test case kiểm tra JSON Schema phản hồi của `POST /api/checkout` khi tạo đơn thành công và khi thất bại."
 - **AI Output (Summary):**
   > Sinh tổng cộng **38 test cases** (`CHK-01` → `CHK-38`) lưu tại `test-cases/api2_checkout_ai_raw.md` (14 Domain, 7 State Transitions, 11 Security, 6 Schema Validation).
+
+---
+
+### Interaction #04 — API 3 (`PUT /api/admin/orders/:id/status`): Sinh Test Case theo 4 bước (Domain → State → Security → Schema)
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** `2026-12-05 17:54:00 +07:00`
+- **Prompts (Step-by-Step):**
+  1. *Domain Partitions:* "Dựa trên `api_specification.md` §6.2 và `README.md` FR-18, sinh test case ECP/BVA cho path param `:id` và body param `status` của `PUT /api/admin/orders/:id/status`."
+  2. *State Transitions (FR-10):* "Dựa trên sơ đồ State Machine FR-10 (`pending → confirmed → shipping → delivered`, hủy từ `pending`/`confirmed`, final states `delivered` và `canceled`), sinh đầy đủ test case cho mọi chuyển đổi hợp lệ và không hợp lệ (nhảy cóc, quay ngược, rời trạng thái kết thúc, tự chuyển sang chính nó)."
+  3. *Security (`SEC-02`, `SEC-03`, `SEC-05`):* "Sinh test case bảo mật cho `PUT /api/admin/orders/:id/status`: thiếu token, token giả, **User thường gọi API Admin (Role Escalation — SEC-03)**, SQLi qua `:id` và `status`, XSS."
+  4. *Schema Validation:* "Sinh test case kiểm tra JSON Schema phản hồi thành công (200 OK) và lỗi (400/401/403/404) của `PUT /api/admin/orders/:id/status`."
+- **AI Output (Summary):**
+  > Sinh tổng cộng **40 test cases** (`ORD-01` → `ORD-40`) lưu tại `test-cases/api3_admin_order_ai_raw.md` (10 Domain, 15 State Transitions, 9 Security, 6 Schema Validation).
