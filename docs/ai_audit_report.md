@@ -42,3 +42,16 @@
   4. *Schema Validation:* "Cuối cùng, sinh các test case kiểm tra JSON Schema phản hồi của `POST /api/login` cho cả trường hợp thành công (200 OK) và thất bại (400/401/423)."
 - **AI Output (Summary):**
   > Sinh tổng cộng **38 test cases** (`LOG-01` → `LOG-38`) lưu tại `test-cases/api1_login_ai_raw.md` (14 Domain, 8 State Transitions, 10 Security, 6 Schema Validation).
+
+---
+
+### Interaction #03 — API 2 (`POST /api/checkout`): Sinh Test Case theo 4 bước (Domain → State → Security → Schema)
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** `2026-12-05 17:50:00 +07:00`
+- **Prompts (Step-by-Step):**
+  1. *Domain Partitions:* "Dựa trên `api_specification.md` §4.3 và `README.md` FR-08, sinh test case ECP/BVA cho `total_amount` và `shipping_address` của `POST /api/checkout`."
+  2. *State Transitions:* "Sinh test case chuyển trạng thái giữa giỏ hàng (`GET/POST /api/cart`) và đơn hàng (`POST /api/checkout` → tạo đơn `pending`, xóa giỏ hàng, chống checkout khi giỏ rỗng, chống checkout trùng lặp)."
+  3. *Security:* "Dựa trên `SEC-02`, `SEC-04`, `SEC-05` và yêu cầu FR-08 ('Backend phải tự tính lại tổng tiền; không chấp nhận `total_amount` do client gửi lên'), sinh các test case bảo mật cho `POST /api/checkout` (thiếu/sai JWT, chỉnh sửa giá client, XSS trong `shipping_address`, SQLi, IDOR/spoof `user_id`)."
+  4. *Schema Validation:* "Sinh test case kiểm tra JSON Schema phản hồi của `POST /api/checkout` khi tạo đơn thành công và khi thất bại."
+- **AI Output (Summary):**
+  > Sinh tổng cộng **38 test cases** (`CHK-01` → `CHK-38`) lưu tại `test-cases/api2_checkout_ai_raw.md` (14 Domain, 7 State Transitions, 11 Security, 6 Schema Validation).
