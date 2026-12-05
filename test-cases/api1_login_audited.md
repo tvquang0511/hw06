@@ -4,8 +4,8 @@
 - **Auditor:** Trần Vũ Quang (`23120346`)
 - **Total AI-Generated TCs Reviewed:** 38 (`LOG-01` → `LOG-38`)
 - **Audit Summary:**
-  - `VALID`: **25** (65.8%)
-  - `INCOMPLETE`: **11** (28.9%)
+  - `VALID`: **24** (63.2%)
+  - `INCOMPLETE`: **12** (31.6%)
   - `INVALID`: **2** (5.3%)
 
 ---
