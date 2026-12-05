@@ -462,7 +462,7 @@
                   "pm.test(\"LOG-02: Status 200 OK\", () => pm.response.to.have.status(200));",
                   "const resBody = pm.response.json();",
                   "if (resBody.token) pm.environment.set(\"adminToken\", resBody.token);",
-                  "pm.test(\"LOG-02: Role is admin\", () => pm.expect(resBody.user.role).to.eql(\"superadmin\"));"
+                  "pm.test(\"LOG-02: Role is admin\", () => pm.expect(resBody.user.role).to.eql(\"admin\"));"
                 ]
               }
             }
