@@ -1,0 +1,56 @@
+name: API Tests (Newman)
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout test repo
+        uses: actions/checkout@v4
+
+      - name: Checkout SUT (eshop-sut)
+        uses: actions/checkout@v4
+        with:
+          repository: ttbhanh/eshop-sut
+          path: eshop-sut
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install SUT backend
+        run: npm ci --prefix eshop-sut/backend || npm install --prefix eshop-sut/backend
+
+      - name: Start SUT backend
+        run: |
+          cd eshop-sut/backend
+          nohup node server.js > ../../sut.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/api/products > /dev/null && echo "SUT is up" && exit 0
+            sleep 1
+          done
+          echo "SUT failed to start"; cat ../../sut.log; exit 1
+
+      - name: Install Newman
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Run Newman (CI regression collection)
+        run: |
+          mkdir -p postman/reports
+          newman run postman/eshop_hw06_ci.postman_collection.json \
+            -e postman/eshop_local.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export postman/reports/ci_report.html \
+            --reporter-htmlextra-title "HW06 CI - 23120346"
+
+      - name: Upload Newman HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report
+          path: postman/reports/ci_report.html
