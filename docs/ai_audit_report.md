@@ -68,3 +68,25 @@
   4. *Schema Validation:* "Sinh test case kiểm tra JSON Schema phản hồi thành công (200 OK) và lỗi (400/401/403/404) của `PUT /api/admin/orders/:id/status`."
 - **AI Output (Summary):**
   > Sinh tổng cộng **40 test cases** (`ORD-01` → `ORD-40`) lưu tại `test-cases/api3_admin_order_ai_raw.md` (10 Domain, 15 State Transitions, 9 Security, 6 Schema Validation).
+
+---
+
+### Interaction #05 — Audit (nhãn VALID/INVALID/INCOMPLETE) và Extend cho 3 API
+- **AI Tool:** Antigravity (Gemini 4 Neon)
+- **Date & Time:** `2026-12-05 17:47 – 17:58 +07:00`
+- **Prompt:** Rà soát từng test case AI sinh ra cho từng API, gán nhãn kèm lý do và sửa; đề xuất ≥5 test case AI bỏ sót kèm nguyên nhân.
+- **AI Output:** `test-cases/api{1,2,3}_*_audited.md` và `*_extended.md`.
+- **Human review note:** Số liệu tổng hợp (VALID/INCOMPLETE/INVALID) trong tiêu đề API1 và API3 ban đầu sai; đã đếm lại bằng script `scripts/build_excel.js` và sửa (API1: 24/12/2, API2: 26/10/2, API3: 24/15/1).
+
+### Interaction #06 — Postman collection, Newman, sửa lỗi script
+- **AI Tool:** Antigravity (Gemini 4 Neon)
+- **Date & Time:** `2026-12-05 17:58 – 18:00 +07:00`
+- **Prompt:** Sinh Postman collection (pre-request `X-Student-Id`, Ajv schema, data-driven) bằng `scripts/build_postman_collection.js` và chạy Newman.
+- **AI Output & sửa lỗi:** Lần chạy đầu có `SyntaxError` (khai báo trùng biến `data`), và test lockout làm khóa tài khoản dùng chung `test@eshop.com`, gây hàng loạt `401` giả. Đã sửa bằng cách đổi tên biến và dùng user riêng + reset DB. Kết quả cuối: 201 assertion, 14 fail (đều là lỗi SUT).
+
+### Interaction #07 — Tiếp tục công việc (đổi sang Claude Sonnet 5.5)
+- **AI Tool:** Antigravity (Claude Sonnet 5.5)
+- **Date & Time:** `2026-12-05 18:00 – 18:15 +07:00`
+- **Prompt:** "tiếp tục các công việc mà Neon đang làm dở".
+- **AI Output:** Đối chiếu `server.js` với bug report (phát hiện thêm BUG-11, làm rõ nguyên nhân gốc), tạo `HW06_TestCases_Summary.xlsx`, workflow GitHub Actions, collection CI, 2 commit mẫu pass/fail, Agent Skill (`SKILL.md`, `extract_endpoint.js`, `pseudocode.md`), AI critique, báo cáo.
+- **Human review note:** Sinh viên cần tự kiểm lại các kết luận trên bằng bằng chứng thực thi (screenshot, GitHub Actions).
