@@ -1,0 +1,10 @@
+[
+  { "caseId": "DD-01", "email": "test@eshop.com", "password": "Test1234!", "expectedStatus": 200, "description": "Valid user login" },
+  { "caseId": "DD-02", "email": "admin@eshop.com", "password": "Admin123!", "expectedStatus": 200, "description": "Valid admin login" },
+  { "caseId": "DD-03", "email": "", "password": "Test1234!", "expectedStatus": 400, "description": "Empty email" },
+  { "caseId": "DD-04", "email": "test@eshop.com", "password": "", "expectedStatus": 400, "description": "Empty password" },
+  { "caseId": "DD-05", "email": "invalid-email", "password": "Test1234!", "expectedStatus": 400, "description": "Invalid email format" },
+  { "caseId": "DD-06", "email": "nobody@eshop.com", "password": "Test1234!", "expectedStatus": 401, "description": "Non-existent email" },
+  { "caseId": "DD-07", "email": "' OR '1'='1' --", "password": "any", "expectedStatus": 401, "description": "SQL injection in email" },
+  { "caseId": "DD-08", "email": "admin@eshop.com' --", "password": "wrong", "expectedStatus": 401, "description": "SQL injection targeting admin" }
+]

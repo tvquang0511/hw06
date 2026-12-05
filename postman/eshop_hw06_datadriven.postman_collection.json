@@ -1,0 +1,85 @@
+{
+  "info": {
+    "_postman_id": "hw06-eshop-23120346-datadriven",
+    "name": "HW06 - EShop Data-Driven Login Suite (23120346)",
+    "description": "Data-driven Postman collection executed with postman/data/login_domain_data.json.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "studentId",
+      "value": "23120346"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const sid = pm.environment.get(\"studentId\") || pm.collectionVariables.get(\"studentId\") || \"23120346\";",
+          "pm.request.headers.upsert({ key: \"X-Student-Id\", value: sid });",
+          "console.log(\"[HW06-23120346] Request:\", pm.info.requestName, \"| Header X-Student-Id:\", pm.request.headers.get(\"X-Student-Id\"));"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"[Global] X-Student-Id header sent (23120346)\", function () {",
+          "  pm.expect(pm.request.headers.get(\"X-Student-Id\")).to.eql(\"23120346\");",
+          "});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "DD-Login: {{caseId}} - {{description}}",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = Number(pm.iterationData.get(\"expectedStatus\"));",
+              "const cid = pm.iterationData.get(\"caseId\");",
+              "pm.test(`[${cid}] Status matches expected (${expected}) or strict 4xx`, function () {",
+              "  if (expected === 200) {",
+              "    pm.response.to.have.status(200);",
+              "  } else {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 401]);",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
