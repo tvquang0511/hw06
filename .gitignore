@@ -1,0 +1,8 @@
+# SUT clone (cloned separately in CI/CD from https://github.com/ttbhanh/eshop-sut)
+eshop-sut/
+
+# Node & OS artifacts
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
