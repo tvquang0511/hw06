@@ -28,7 +28,8 @@ Xem bảng trong [README.md](../README.md). Bug: 11 (xem bug report). 5 bug ch�
 | Data-driven run (`login_domain_data.json`, 8 iteration) | Đã dùng |
 | Newman CLI + htmlextra reporter | Đã dùng |
 | Newman trong GitHub Actions | Đã cấu hình (chưa chạy trên GitHub) |
-| Workspace, Mock server, Monitor | **Chưa làm** – cần tạo trên Postman UI và chụp ảnh nếu muốn tính |
+| Workspace (`Vũ Quang's Workspace`) | Đã dùng (import collection & environment) |
+| Mock server, Monitor | **Chưa tạo** – cần tạo trên Postman Desktop/Web nếu muốn bổ sung thêm |
 
 ## 5. CI/CD, Agent Skill
 - CI/CD: [cicd_report.md](cicd_report.md).
@@ -37,5 +38,5 @@ Xem bảng trong [README.md](../README.md). Bug: 11 (xem bug report). 5 bug ch�
 ## 6. Hạn chế đã biết
 - 45/134 test case chưa tự động hóa trong Newman.
 - BUG-11 chưa có test tự động (cần chờ 31s).
-- Screenshot (Postman console, GitHub Issues, Actions), video YouTube, sơ đồ tự vẽ và link GitHub là phần sinh viên phải tự làm.
+- Screenshot GitHub Actions, video YouTube, sơ đồ tự vẽ và link GitHub là phần sinh viên phải tự làm (đã có `postman_console_x_student_id.png` và `newman_local_run.png`).
 - Chưa xuất PDF (xem checklist).
