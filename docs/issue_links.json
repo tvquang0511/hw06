@@ -1,0 +1,57 @@
+[
+  {
+    "number": 1,
+    "url": "https://github.com/tvquang0511/hw06/issues/1",
+    "title": "BUG-01: Plaintext Password Exposure in `POST /api/login` Response (`SEC-01`)"
+  },
+  {
+    "number": 2,
+    "url": "https://github.com/tvquang0511/hw06/issues/2",
+    "title": "BUG-02: Premature Account Lockout After 2 Failed Attempts (`FR-02` — AI Missed)"
+  },
+  {
+    "number": 3,
+    "url": "https://github.com/tvquang0511/hw06/issues/3",
+    "title": "BUG-03: Express HTML Stack Trace Exposed on Malformed JSON (`POST /api/login`)"
+  },
+  {
+    "number": 4,
+    "url": "https://github.com/tvquang0511/hw06/issues/4",
+    "title": "BUG-04: Client-Side Price Tampering in `POST /api/checkout` (`FR-08`)"
+  },
+  {
+    "number": 5,
+    "url": "https://github.com/tvquang0511/hw06/issues/5",
+    "title": "BUG-05: Empty Cart Checkout Allowed & Cart Not Cleared After Checkout (`FR-08`)"
+  },
+  {
+    "number": 6,
+    "url": "https://github.com/tvquang0511/hw06/issues/6",
+    "title": "BUG-06: Missing Validation on `shipping_address` in `POST /api/checkout` (`FR-08`)"
+  },
+  {
+    "number": 7,
+    "url": "https://github.com/tvquang0511/hw06/issues/7",
+    "title": "BUG-07: Cross-User Order IDOR on `GET /api/orders/:id` (`FR-11` — AI Missed)"
+  },
+  {
+    "number": 8,
+    "url": "https://github.com/tvquang0511/hw06/issues/8",
+    "title": "BUG-08: Broken Admin Access Control / Vertical Privilege Escalation (`SEC-03`, `FR-12`)"
+  },
+  {
+    "number": 9,
+    "url": "https://github.com/tvquang0511/hw06/issues/9",
+    "title": "BUG-09: Final State Violation `canceled → delivered` (`FR-10` — AI Missed)"
+  },
+  {
+    "number": 10,
+    "url": "https://github.com/tvquang0511/hw06/issues/10",
+    "title": "BUG-10: User Can Cancel Order Already in `shipping` State (`FR-10` — AI Missed)"
+  },
+  {
+    "number": 11,
+    "url": "https://github.com/tvquang0511/hw06/issues/11",
+    "title": "BUG-11: Lockout Duration Is 180s Instead of 30s (`FR-02`)"
+  }
+]
