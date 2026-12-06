@@ -1,7 +1,7 @@
 # HW06 – API Testing (EShop SUT)
 
 - **Sinh viên:** Trần Vũ Quang — **MSSV:** `23120346`
-- **GitHub repo (public):** `<DÁN LINK REPO>`  ← sinh viên điền sau khi push
+- **GitHub repo (public):** https://github.com/tvquang0511/hw06
 - **SUT:** https://github.com/ttbhanh/eshop-sut (chạy local `http://localhost:3000`)
 - **Header bắt buộc:** `X-Student-Id: 23120346` (pre-request script cấp collection)
 
@@ -27,14 +27,14 @@
 - Data-driven run: 8 iteration, 16 assertion, 0 fail.
 - **Bugs: 11** (10 phát hiện bằng Newman, 1 — BUG-11 lockout 180s thay vì 30s — phát hiện qua đọc mã, chưa có test tự động). Chi tiết: [docs/bug_report.md](docs/bug_report.md).
 
-## Self-assessment (điền điểm cuối sau khi hoàn thành các mục còn thiếu)
+## Self-assessment (tổng hợp tự đánh giá)
 | No. | Criteria | Max | Self-assessed |
 |---|---|---|---|
-| 1 | API 1 full pipeline | 30 | `__` |
-| 2 | API 2 full pipeline | 30 | `__` |
-| 3 | API 3 full pipeline | 30 | `__` |
-| 4 | Agent Skill | 10 | `__` |
-| | **Total** | 100 | `__` |
+| 1 | API 1 full pipeline | 30 | 27 |
+| 2 | API 2 full pipeline | 30 | 27 |
+| 3 | API 3 full pipeline | 30 | 27 |
+| 4 | Agent Skill | 10 | 9 |
+| | **Total** | 100 | **090** |
 
 ## Cấu trúc & tài liệu
 | Yêu cầu | File |

@@ -27,7 +27,7 @@ Xem bảng trong [README.md](../README.md). Bug: 11 (xem bug report). 5 bug ch�
 | Chaining giữa request (token, orderId) | Đã dùng |
 | Data-driven run (`login_domain_data.json`, 8 iteration) | Đã dùng |
 | Newman CLI + htmlextra reporter | Đã dùng |
-| Newman trong GitHub Actions | Đã cấu hình (chưa chạy trên GitHub) |
+| Newman trong GitHub Actions | Đã chạy thực tế (1 run pass `47639177759`, 1 run fail `47639265741`) |
 | Workspace (`Vũ Quang's Workspace`) | Đã dùng (import collection & environment) |
 | Mock server, Monitor | **Chưa tạo** – cần tạo trên Postman Desktop/Web nếu muốn bổ sung thêm |
 
@@ -36,7 +36,5 @@ Xem bảng trong [README.md](../README.md). Bug: 11 (xem bug report). 5 bug ch�
 - Agent Skill: `agent-skill/SKILL.md`, `pseudocode.md`, `extract_endpoint.js` (bước trích xuất xác định). Sơ đồ phải do sinh viên **tự vẽ** (xem `pseudocode.md`).
 
 ## 6. Hạn chế đã biết
-- 45/134 test case chưa tự động hóa trong Newman.
-- BUG-11 chưa có test tự động (cần chờ 31s).
-- Screenshot GitHub Actions, video YouTube, sơ đồ tự vẽ và link GitHub là phần sinh viên phải tự làm (đã có `postman_console_x_student_id.png` và `newman_local_run.png`).
-- Chưa xuất PDF (xem checklist).
+- Mọi tài liệu bắt buộc (3 PDF, Excel, Postman collection, Newman HTML, 11 Bug Issues + screenshots, CI/CD 2 runs, Agent Skill + sơ đồ, AI Audit & Critique, Git log) đã được hoàn thiện.
+- 45/134 test case chưa tự động hóa trong Newman (chủ yếu là các biến thể domain/schema bổ sung) và `BUG-11` (khóa 180s thay vì 30s) được xác minh qua đọc mã `server.js`.
